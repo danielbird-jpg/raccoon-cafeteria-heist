@@ -251,39 +251,39 @@ function content(i){
  case 0: return {
   story:`Bandit McGee's crew stole <b>${d.pizzas} whole pizzas</b> (8 slices each) plus <b>${d.loose} loose slices</b> from the cafeteria cooler. The ${d.raccoons} raccoons split the slices evenly, as whole slices only. Bandit keeps whatever can't be split.`,
   task:`Compute how many slices <b>each raccoon</b> gets, and how many <b>leftover</b> slices Bandit keeps.`,
-  fmt:`Enter two numbers: share, leftover &nbsp;(example: <code>12, 3</code>)`,
+  fmt:`Enter two numbers: share, leftover &nbsp;(format: <code>share, leftover</code>)`,
   code: j?`int pizzas = ${d.pizzas};\nint looseSlices = ${d.loose};\nint raccoons = ${d.raccoons};\n\n// total slices = pizzas * 8 + looseSlices`:`pizzas = ${d.pizzas}\nloose_slices = ${d.loose}\nraccoons = ${d.raccoons}\n\n# total slices = pizzas * 8 + loose_slices`,
-  hint: j?`With two <code>int</code>s, <code>/</code> drops the remainder and <code>%</code> gives it to you.`:`Use <code>//</code> for whole-number division and <code>%</code> for the remainder.`};
+  hint:`Work out the total number of slices first. Then ask: which operator gives a whole-number result, and which one tells you what is left over?`};
  case 1: return {
   story:`Six raccoons will try to slip through the kitchen doors tonight. The Syndicate's own rulebook says a raccoon gets in when it is quiet (noise under 40) and no guard is at its door, <b>or</b> when it wears a costume and its noise is under 65. <b>But</b> if a guard is at the door and noise is 50 or more, it never gets in.`,
   task:`Write ${j?`<code>canSneak</code>`:`<code>can_sneak</code>`} returning a boolean, then test each raccoon in order. Which ones get in?`,
-  fmt:`Enter the first letters of the raccoons who get in, in list order (example: <code>ZPT</code>)`,
+  fmt:`Enter the first letters of the raccoons who get in, in list order (letters only, no spaces or commas)`,
   code: j?`String[] names = ${list(d.names)};\nint[] noise = ${list(d.noise)};\nboolean[] guard = ${list(d.guard)};\nboolean[] costume = ${list(d.costume)};\n\npublic static boolean canSneak(int noise, boolean guard, boolean costume) {\n    // your rule here\n}`:`names = ${list(d.names)}\nnoise = ${list(d.noise)}\nguard = ${list(d.guard)}\ncostume = ${list(d.costume)}\n\ndef can_sneak(noise, guard, costume):\n    # your rule here`,
-  hint:`Build it in two parts: <i>(quiet and no guard) or (costume and noise under 65)</i>, then <i>and not (guard and noise 50+)</i>. Mind your parentheses.`};
+  hint:`The rule has an <i>or</i> part and a <i>but</i> part. Check one raccoon by hand with the story's rules, then make sure your method gives the same result for it before you loop.`};
  case 2: return {
   story:`You intercepted a text from Bandit. The Syndicate encrypts messages in two steps: every letter is shifted <b>forward</b> ${d.key} places in the alphabet (wrapping Z back to A), then the whole string is <b>reversed</b>. Spaces stay spaces.`,
   task:`Undo both steps with a loop to read the secret plan.`,
   fmt:`Enter the decoded message (capitals and spaces only)`,
   code: j?`String intercepted = "${d.enc}";\nint key = ${d.key};\n\nString decoded = "";\n// loop over intercepted...`:`intercepted = "${d.enc}"\nkey = ${d.key}\n\ndecoded = ""\n# loop over intercepted...`,
-  hint: j?`<code>(char)((c - 'A' - key + 26) % 26 + 'A')</code> shifts one letter back. To reverse, loop from the last index down to 0.`:`<code>chr((ord(c) - 65 - key) % 26 + 65)</code> shifts one letter back. To reverse, use <code>text[::-1]</code> or loop backward.`};
+  hint:`Undo the steps in the opposite order they were done. To shift a letter back, think of A–Z as the numbers 0–25: what happens when you subtract the key from A or B? You'll need to wrap around.`};
  case 3: return {
   story:`The fryer drops a batch of tater tots every 10 minutes. The raccoons plan to raid during the <b>3 batches in a row</b> that hold the most tots, so the theft goes unnoticed.`,
   task:`Find the starting index (0-based) of the 3 consecutive batches with the largest total.`,
-  fmt:`Enter one index (example: <code>4</code>)`,
+  fmt:`Enter one whole number: the starting index`,
   code: j?`int[] tots = ${list(d.tots)};`:`tots = ${list(d.tots)}`,
-  hint:`Loop <code>i</code> from 0 while <code>i + 2</code> is still a valid index, add three neighbours, and keep track of the best sum <i>and</i> where it started.`};
+  hint:`How many groups of 3 batches in a row are there in 12 batches? Check every one, and remember you need to report where the best group <i>starts</i>, not its total.`};
  case 4: return {
   story:`Bandit grades every piece of stolen trash. For each item: <b>+3</b> per vowel (a e i o u), <b>+1</b> per other letter, spaces count 0. If the item contains <code>pizza</code>, <b>double</b> its score. Then if it contains <code>salad</code>, <b>subtract 5</b>.`,
   task:`Write ${j?`<code>trashScore(String item)</code>`:`<code>trash_score(item)</code>`} that returns one item's score, then add up the whole haul.`,
   fmt:`Enter the total score of the haul`,
   code: j?`String[] haul = ${list(d.haul)};\n\npublic static int trashScore(String item) {\n    // your scoring here\n}`:`haul = ${list(d.haul)}\n\ndef trash_score(item):\n    # your scoring here`,
-  hint: j?`<code>"aeiou".indexOf(c) >= 0</code> tests a vowel; <code>item.indexOf("pizza") >= 0</code> tests for pizza. Apply the doubling before the salad penalty.`:`<code>c in "aeiou"</code> tests a vowel; <code>"pizza" in item</code> tests for pizza. Apply the doubling before the salad penalty.`};
+  hint:`Score one item by hand first, then check that your method gives the same number for it. The order of the last two rules matters.`};
  case 5: return {
   story:`Final boss: the crew roster. A raccoon's heist power is <b>stealth × 3 + appetite × 2 − snacksEaten ÷ 4</b>, where the division is <b>whole-number</b> division. The most powerful raccoon is the ringleader you must catch.`,
   task: j?`Finish the <code>Raccoon</code> class with <code>getName()</code> and <code>heistPower()</code>, then loop over the crew to find the ringleader.`:`Write <code>heist_power(stealth, appetite, snacks)</code>, then loop over the crew to find the ringleader.`,
-  fmt:`Enter the ringleader's name and power (example: <code>Ziggy, 31</code>)`,
+  fmt:`Enter the ringleader's name and power (format: <code>Bandit, 20</code>; Bandit is never in the crew)`,
   code: j?`public class Raccoon {\n    private String name;\n    private int stealth, appetite, snacksEaten;\n\n    public Raccoon(String name, int stealth, int appetite, int snacksEaten) {\n        this.name = name;\n        this.stealth = stealth;\n        this.appetite = appetite;\n        this.snacksEaten = snacksEaten;\n    }\n\n    // TODO: getName() and heistPower()\n}\n\nRaccoon[] crew = {\n${d.crew.map(c=>`    new Raccoon("${c[0]}", ${c[1]}, ${c[2]}, ${c[3]})`).join(",\n")}\n};`:`# each row: [name, stealth, appetite, snacks_eaten]\ncrew = [\n${d.crew.map(c=>`    ["${c[0]}", ${c[1]}, ${c[2]}, ${c[3]}]`).join(",\n")}\n]\n\ndef heist_power(stealth, appetite, snacks):\n    # your formula here`,
-  hint: j?`In Java, <code>snacksEaten / 4</code> with ints already drops the remainder. Keep a variable for the best <code>Raccoon</code> so far, not just the best number.`:`Use <code>//</code> for the division. Keep track of the best name and the best power as you loop.`};
+  hint:`Watch the division: it is whole-number division, so any remainder is dropped. As you loop, remember <i>who</i> is best so far, not just the best number.`};
  }
 }
 
